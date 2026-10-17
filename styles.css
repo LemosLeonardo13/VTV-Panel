@@ -1,0 +1,297 @@
+/* ===================== RESET / BASE ===================== */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root{
+  --turquesa: #00aec3;
+  --turquesa-osc: #0098ac;
+  --magenta: #c2185b;
+  --verde: #2fa84f;
+  --gris-bg: #ffffff;
+  --gris-txt: #6b7682;
+  --azul-txt: #2a3b4d;
+}
+
+body{
+  font-family:'Nunito Sans', Arial, sans-serif;
+  background:#fff;
+  color:var(--azul-txt);
+  line-height:1.5;
+}
+
+/* ===================== TOPBAR LOGO ===================== */
+.topbar{ background:#fff; }
+.topbar-inner{
+  max-width:1200px; margin:0 auto; padding:18px 30px;
+  display:flex; align-items:center; justify-content:center;
+}
+.logo-oficial{ width:100%; max-width:1100px; height:auto; display:block; }
+
+/* ===================== LAYOUT ===================== */
+.layout{ max-width:1280px; margin:0 auto; display:flex; gap:18px; padding:4px 24px 50px; align-items:flex-start; }
+
+/* ===================== SIDEBAR ===================== */
+.sidebar{ width:200px; flex-shrink:0; padding-top:40px; }
+.perfil{
+  display:flex; align-items:center; gap:10px;
+  background:#fff; border-radius:12px; padding:12px; margin-bottom:18px;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+.perfil-ava{
+  width:38px; height:38px; border-radius:50%;
+  background:#d7eef2; display:flex; align-items:center; justify-content:center; font-size:19px;
+}
+.perfil-txt{ display:flex; flex-direction:column; }
+.perfil-txt strong{ font-size:14px; }
+.perfil-txt span{ font-size:12px; color:var(--turquesa); }
+
+.menu{ display:flex; flex-direction:column; gap:4px; }
+.menu-item{
+  display:flex; align-items:center; gap:12px;
+  padding:12px 14px; border-radius:10px; font-weight:700; color:var(--gris-txt);
+  cursor:pointer; font-size:15px;
+}
+.menu-item:hover{ background:#e4f5f7; }
+.menu-item.activo{ background:var(--turquesa); color:#fff; box-shadow:0 4px 10px rgba(0,174,195,.4); }
+.mi-ico{ font-size:16px; }
+
+/* ===================== PANEL WRAP (marco degradado) ===================== */
+.panel-wrap{
+  flex:1; min-width:0;
+  background:linear-gradient(120deg, var(--turquesa) 0%, #6a6fa8 48%, var(--magenta) 100%);
+  border-radius:20px; padding:16px;
+}
+.topbar-acciones{ display:flex; justify-content:flex-end; padding:2px 6px 12px; }
+.cerrar{ color:#fff; font-weight:700; font-size:14px; cursor:pointer; }
+
+.panel-grid{ display:grid; grid-template-columns:1fr 300px; gap:16px; align-items:start; }
+
+/* ===================== COLUMNA CENTRAL ===================== */
+.col-central{ display:flex; flex-direction:column; gap:16px; }
+
+/* Saludo */
+.hero-card{
+  color:#fff;
+  display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;
+  padding:6px 8px 2px;
+}
+.hero-txt h1{ font-size:26px; font-weight:900; }
+.hero-txt p{ font-size:14px; opacity:.95; }
+.hero-btns{ display:flex; gap:12px; flex-wrap:wrap; }
+.btn-blanco{
+  background:#fff; color:var(--azul-txt); border:none; border-radius:10px;
+  padding:11px 18px; font-weight:800; font-size:14px; cursor:pointer; font-family:inherit;
+  box-shadow:0 2px 6px rgba(0,0,0,.12);
+}
+
+/* Aviso */
+.aviso-card{
+  background:#eaf1fb; border-radius:14px; padding:16px 22px;
+  display:flex; align-items:center; gap:16px; color:var(--gris-txt);
+}
+.aviso-ico{ font-size:26px; }
+.rosa{ color:var(--magenta); }
+.aviso-card p{ font-size:15px; }
+.aviso-sub{ font-size:13px; margin-top:2px; }
+
+/* Estado VTV */
+.estado-card{ border-radius:16px; overflow:hidden; box-shadow:0 4px 14px rgba(0,0,0,.12); }
+.estado-top{ background:var(--turquesa); color:#fff; padding:22px 28px; position:relative; }
+.estado-top h2{ font-size:24px; font-weight:900; }
+.estado-top > p{ font-size:14px; opacity:.95; margin-bottom:16px; }
+
+.estado-info{ display:flex; align-items:flex-start; gap:16px; }
+.estado-ico{
+  width:44px; height:44px; border-radius:50%;
+  background:#fff; color:var(--magenta);
+  display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:900; flex-shrink:0;
+}
+.estado-patente{ font-size:15px; font-weight:700; }
+.estado-leyenda{ font-size:14px; line-height:1.3; }
+.estado-leyenda strong{ font-size:17px; }
+.estado-venc{ font-size:12px; opacity:.9; margin-top:2px; }
+.btn-turno{
+  position:absolute; right:28px; top:50%; transform:translateY(-50%);
+  background:#fff; color:var(--azul-txt); border:none; border-radius:30px;
+  padding:13px 24px; font-weight:900; font-size:13px; cursor:pointer; font-family:inherit; white-space:nowrap;
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+
+/* Secciones */
+.seccion-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+.seccion-head h3{ font-size:19px; font-weight:900; color:#fff; }
+.ver-todos{ font-size:13px; color:#fff; font-weight:700; cursor:pointer; opacity:.95; }
+
+/* Turno card */
+.turno-card{
+  background:#fff; border-radius:14px; padding:16px 20px;
+  display:flex; align-items:center; gap:18px; box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+.turno-fecha{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  width:56px; height:56px; border-radius:12px; background:#eaf6f8; color:var(--turquesa); flex-shrink:0;
+}
+.tf-mes{ font-size:11px; font-weight:900; }
+.tf-dia{ font-size:24px; font-weight:900; line-height:1; }
+.turno-detalle{ flex:1; }
+.td-fecha{ font-size:15px; color:var(--azul-txt); }
+.td-planta, .td-patente{ font-size:13px; color:var(--gris-txt); margin-top:3px; }
+.btn-detalle{
+  background:#eef1f4; color:var(--azul-txt); border:none; border-radius:8px;
+  padding:9px 18px; font-weight:800; font-size:13px; cursor:pointer; font-family:inherit;
+}
+
+/* Vehículo card */
+.veh-card{
+  background:#fff; border-radius:14px; padding:16px 20px;
+  display:flex; align-items:center; gap:16px; box-shadow:0 3px 10px rgba(0,0,0,.1); margin-bottom:10px;
+}
+.veh-ava{
+  width:44px; height:44px; border-radius:50%; background:#eaf6f8;
+  display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;
+}
+.veh-info{ flex:1; display:flex; flex-direction:column; gap:1px; }
+.veh-info strong{ font-size:16px; }
+.veh-info span{ font-size:13px; color:var(--gris-txt); }
+.veh-venc{ font-size:12px; }
+
+/* BADGE VERIFICADO (verde) */
+.badge-verificado{
+  background:var(--verde); color:#fff; font-weight:800; font-size:13px;
+  padding:7px 16px; border-radius:20px; white-space:nowrap;
+}
+
+.veh-agregar{
+  background:rgba(255,255,255,.55); border:2px dashed rgba(255,255,255,.9); border-radius:14px;
+  padding:20px; text-align:center; color:#fff; font-weight:800; font-size:14px; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+}
+.va-mas{ font-size:22px; }
+
+/* ===================== COLUMNA DERECHA ===================== */
+.col-derecha{ display:flex; flex-direction:column; gap:16px; }
+
+.accesos-card{
+  background:#fff; border-radius:16px; padding:18px 18px; box-shadow:0 4px 14px rgba(0,0,0,.12);
+}
+.accesos-card h4{ font-size:16px; font-weight:900; margin-bottom:12px; }
+.acceso-item{
+  display:flex; align-items:center; gap:12px; padding:12px 6px;
+  border-bottom:1px solid #eef1f4; cursor:pointer;
+}
+.acceso-item:last-child{ border-bottom:none; }
+.ac-ico{
+  width:34px; height:34px; border-radius:50%; background:#eaf6f8; color:var(--turquesa);
+  display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;
+}
+.acceso-item div{ flex:1; display:flex; flex-direction:column; }
+.acceso-item strong{ font-size:14px; }
+.acceso-item span{ font-size:12px; color:var(--gris-txt); }
+.ac-fle{ color:#b7c0ca; font-size:18px; font-weight:700; }
+
+.ayuda-card{
+  background:var(--turquesa); color:#fff; border-radius:16px; padding:18px 20px;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);
+}
+.ayuda-card h4{ font-size:16px; font-weight:900; }
+.ayuda-card p{ font-size:13px; opacity:.95; margin-bottom:14px; }
+.btn-ayuda{
+  width:100%; background:rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.5);
+  border-radius:10px; padding:12px 16px; font-weight:800; font-size:14px; cursor:pointer; font-family:inherit;
+  display:flex; align-items:center; justify-content:space-between;
+}
+
+/* ===================== VISTAS ===================== */
+.vista{ display:none; }
+.vista.activa{ display:block; }
+
+/* ===================== COMPROBANTE ===================== */
+.comp-topbar{
+  max-width:900px; margin:0 auto; padding:18px 20px 0;
+  display:flex; justify-content:space-between; gap:12px;
+}
+.btn-volver, .btn-imprimir{
+  background:var(--turquesa); color:#fff; border:none; border-radius:8px;
+  padding:10px 18px; font-weight:800; font-size:14px; cursor:pointer; font-family:inherit;
+}
+.btn-imprimir{ background:#eef1f4; color:var(--azul-txt); }
+
+.comprobante{
+  max-width:900px; margin:16px auto 50px; background:#fff;
+  border:1px solid #dfe4ea; border-radius:6px; overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,0,0,.08);
+  font-family:'Nunito Sans', Arial, sans-serif;
+}
+
+/* Cabecera */
+.comp-head{
+  display:flex; align-items:flex-start; justify-content:space-between;
+  padding:28px 34px 10px; gap:20px;
+}
+.comp-logo{ height:70px; width:auto; object-fit:contain; object-position:left; max-width:360px; }
+.comp-reservado{
+  background:#19c3d6; color:#083a40; font-weight:800; font-size:14px; letter-spacing:.5px;
+  padding:5px 22px; align-self:flex-start; margin-top:8px;
+}
+.comp-qr{
+  width:100px; height:100px; flex-shrink:0; display:block;
+}
+
+/* Título */
+.comp-titulo{
+  background:#19c3d6; color:#fff; font-size:22px; font-weight:800;
+  padding:16px 34px; margin:14px 34px 0; border-radius:4px;
+}
+
+/* Tabla */
+.comp-tabla{
+  width:calc(100% - 68px); margin:18px 34px 0; border-collapse:collapse;
+}
+.comp-tabla td{ border:1px solid #d9dee4; padding:9px 14px; font-size:14px; vertical-align:middle; }
+.ct-k{ width:33%; color:#444; }
+.ct-v{ color:#111; }
+.ct-bold{ font-weight:800; }
+
+/* Legal */
+.comp-legal{ padding:18px 34px 26px; color:#333; }
+.comp-legal p{ font-size:13px; margin-bottom:12px; line-height:1.5; }
+.cl-sub{ margin-bottom:6px !important; }
+.comp-legal ul{ list-style:none; margin-bottom:12px; }
+.comp-legal li{ font-size:13px; padding:2px 0; }
+.comp-legal li::before{ content:"- "; }
+
+/* Pie turquesa */
+.comp-pie{
+  background:#19c3d6; padding:22px 34px; display:flex; justify-content:center;
+}
+.comp-pie-logo{ height:48px; width:auto; filter:brightness(0) invert(1); object-fit:contain; }
+
+/* Impresión: solo el comprobante */
+@media print{
+  body{ background:#fff; }
+  .comp-topbar{ display:none; }
+  .comprobante{ box-shadow:none; border:none; margin:0; }
+}
+
+/* botón flotante */
+.fab-vtv{
+  position:fixed; right:24px; bottom:24px;
+  width:56px; height:56px; border-radius:50%; background:#fff;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:900; color:var(--turquesa); font-size:17px; cursor:pointer;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width:1000px){
+  .panel-grid{ grid-template-columns:1fr; }
+}
+@media (max-width:860px){
+  .layout{ flex-direction:column; }
+  .sidebar{ width:100%; padding-top:10px; }
+  .menu{ flex-direction:row; flex-wrap:wrap; }
+}
+@media (max-width:560px){
+  .hero-card, .turno-card, .veh-card{ flex-direction:column; align-items:flex-start; }
+  .btn-turno{ position:static; transform:none; margin-top:14px; }
+  .estado-top{ padding-bottom:70px; }
+}

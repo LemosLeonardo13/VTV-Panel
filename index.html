@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VTV - Panel</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===================================================== -->
+  <!-- ===============  VISTA 1: PANEL  ===================== -->
+  <!-- ===================================================== -->
+  <div id="vista-panel" class="vista activa">
+
+  <!-- ============ BARRA SUPERIOR (logo oficial) ============ -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <img src="logo_vtv.svg" alt="VTV - Ministerio de Transporte - Gobierno de la Provincia de Buenos Aires" class="logo-oficial">
+    </div>
+  </header>
+
+  <!-- ============ LAYOUT ============ -->
+  <div class="layout">
+
+    <!-- ---- Sidebar ---- -->
+    <aside class="sidebar">
+      <div class="perfil">
+        <div class="perfil-ava">👤</div>
+        <div class="perfil-txt">
+          <strong>lemos leonardo</strong>
+          <span>Mi Perfil</span>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <a class="menu-item activo"><span class="mi-ico">🏠</span> Inicio</a>
+        <a class="menu-item"><span class="mi-ico">📅</span> Turnos</a>
+        <a class="menu-item"><span class="mi-ico">🚗</span> Mis Vehículos</a>
+        <a class="menu-item"><span class="mi-ico">🕘</span> Historial</a>
+        <a class="menu-item"><span class="mi-ico">🎁</span> Beneficios</a>
+        <a class="menu-item"><span class="mi-ico">❓</span> Ayuda ‹</a>
+      </nav>
+    </aside>
+
+    <!-- ---- Panel principal (envoltura con borde magenta/turquesa) ---- -->
+    <div class="panel-wrap">
+
+      <div class="topbar-acciones">
+        <span class="cerrar">⇥ Cerrar sesion</span>
+      </div>
+
+      <div class="panel-grid">
+
+        <!-- ===== Columna central ===== -->
+        <main class="col-central">
+
+          <!-- Saludo -->
+          <section class="hero-card">
+            <div class="hero-txt">
+              <h1>¡Hola, leonardo!</h1>
+              <p>Gestioná tu VTV de forma rápida y segura.</p>
+            </div>
+            <div class="hero-btns">
+              <button class="btn-blanco">🚗 Agregar vehículo</button>
+              <button class="btn-blanco">📍 Ver Plantas</button>
+            </div>
+          </section>
+
+          <!-- Aviso nuevo -->
+          <section class="aviso-card">
+            <span class="aviso-ico">📄</span>
+            <div>
+              <p><strong class="rosa">¡Nuevo!</strong> <strong>Unificamos los pasos para vos</strong></p>
+              <p class="aviso-sub">Ahora podés <strong>solicitar tu turno y acceder a los beneficios</strong> disponibles en un solo trámite, más simple y rápido.</p>
+            </div>
+          </section>
+
+          <!-- Estado VTV -->
+          <section class="estado-card">
+            <div class="estado-top">
+              <h2>Tu VTV al día, tu seguridad también</h2>
+              <p>Mantené tu vehículo en regla y evitá multas.</p>
+              <div class="estado-info">
+                <span class="estado-ico">✔</span>
+                <div>
+                  <p class="estado-patente">Patente: <strong>JXJ944</strong></p>
+                  <p class="estado-leyenda">TU VTV SE ENCUENTRA<br><strong>VIGENTE</strong></p>
+                  <p class="estado-venc">Vencimiento: <span id="vencimiento">--/--/----</span></p>
+                </div>
+              </div>
+              <button class="btn-turno">+ SOLICITAR NUEVO TURNO</button>
+            </div>
+          </section>
+
+          <!-- Próximo turno -->
+          <section class="turno-seccion">
+            <div class="seccion-head">
+              <h3>📅 Proximo Turno</h3>
+              <a class="ver-todos">Ver todos mis turnos ›</a>
+            </div>
+
+            <div class="turno-card">
+              <div class="turno-fecha">
+                <span class="tf-mes" id="turnoMes">AGO.</span>
+                <span class="tf-dia" id="turnoDia">24</span>
+              </div>
+              <div class="turno-detalle">
+                <p class="td-fecha"><strong id="turnoFechaLarga">sábado 24 de agosto, 2024</strong> &nbsp; 🕘 <span id="turnoHora">09:09 hs</span></p>
+                <p class="td-planta">📍 Planta BERNAL - QUILMES</p>
+                <p class="td-patente">🚗 JXJ944</p>
+              </div>
+              <button class="btn-detalle" onclick="verComprobante()">Ver detalle</button>
+            </div>
+          </section>
+
+          <!-- Mis vehículos -->
+          <section class="veh-seccion">
+            <div class="seccion-head">
+              <h3>🚗 Mis Vehiculos</h3>
+              <a class="ver-todos">Ver todos mis vehículos ›</a>
+            </div>
+
+            <div class="veh-card">
+              <div class="veh-ava">🚙</div>
+              <div class="veh-info">
+                <strong>JXJ944</strong>
+                <span>FIAT PALIO FIRE 1.4 | 2011</span>
+                <span class="veh-venc">Vencimiento: <span id="vehVenc">-</span></span>
+              </div>
+              <span class="badge-verificado">✔ Verificado</span>
+            </div>
+
+            <div class="veh-agregar">
+              <span class="va-mas">＋</span>
+              <span>AGREGAR OTRO VEHÍCULO</span>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- ===== Columna derecha ===== -->
+        <aside class="col-derecha">
+
+          <div class="accesos-card">
+            <h4>Accesos rápidos</h4>
+
+            <a class="acceso-item">
+              <span class="ac-ico">📄</span>
+              <div><strong>Requisitos</strong><span>Conocé la documentación necesaria</span></div>
+              <span class="ac-fle">›</span>
+            </a>
+            <a class="acceso-item">
+              <span class="ac-ico">🏷️</span>
+              <div><strong>Beneficios y exenciones</strong><span>Descuentos disponibles</span></div>
+              <span class="ac-fle">›</span>
+            </a>
+            <a class="acceso-item">
+              <span class="ac-ico">💬</span>
+              <div><strong>Realizá tu reclamo</strong><span>Comunicate con nosotros</span></div>
+              <span class="ac-fle">›</span>
+            </a>
+            <a class="acceso-item">
+              <span class="ac-ico">⚠️</span>
+              <div><strong>Denunciar estafas</strong><span>Reportá sitios no habilitados</span></div>
+              <span class="ac-fle">›</span>
+            </a>
+          </div>
+
+          <div class="ayuda-card">
+            <h4>¿Necesitás ayuda?</h4>
+            <p>Nuestro equipo está para ayudarte</p>
+            <button class="btn-ayuda">🎧 Ir a ayuda <span class="ba-fle">→</span></button>
+          </div>
+
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- botón flotante VTV -->
+  <div class="fab-vtv">vtv</div>
+
+  </div><!-- /vista-panel -->
+
+
+  <!-- ===================================================== -->
+  <!-- ==========  VISTA 2: COMPROBANTE DE TURNO  =========== -->
+  <!-- ===================================================== -->
+  <div id="vista-comprobante" class="vista">
+    <div class="comp-topbar">
+      <button class="btn-volver" onclick="volverPanel()">‹ Volver</button>
+      <button class="btn-imprimir" onclick="window.print()">🖨️ Imprimir</button>
+    </div>
+
+    <div class="comprobante">
+
+      <!-- Cabecera -->
+      <div class="comp-head">
+        <img src="logo_vtv.svg" alt="VTV" class="comp-logo">
+        <span class="comp-reservado">RESERVADO</span>
+        <img src="qr_turno.svg" alt="Código QR del turno" class="comp-qr">
+        <a href="qr_turno.svg" style="display:none"></a>
+      </div>
+
+      <!-- Título -->
+      <div class="comp-titulo">Comprobante de solicitud de turno</div>
+
+      <!-- Tabla de datos -->
+      <table class="comp-tabla">
+        <tr><td class="ct-k">Turno</td><td class="ct-v">21758717</td></tr>
+        <tr><td class="ct-k">Dominio</td><td class="ct-v">JXJ944</td></tr>
+        <tr><td class="ct-k">Marca</td><td class="ct-v">FIAT</td></tr>
+        <tr><td class="ct-k">Modelo</td><td class="ct-v">PALIO FIRE 1.4</td></tr>
+        <tr><td class="ct-k">Contacto</td><td class="ct-v">lemos leonardo</td></tr>
+        <tr><td class="ct-k">Fecha</td><td class="ct-v"><span id="compFecha">--</span></td></tr>
+        <tr><td class="ct-k">Hora</td><td class="ct-v">09:09</td></tr>
+        <tr><td class="ct-k">Planta</td><td class="ct-v">BERNAL</td></tr>
+        <tr><td class="ct-k">Partido</td><td class="ct-v">QUILMES</td></tr>
+        <tr><td class="ct-k">Dirección</td><td class="ct-v">DARDO ROCHA - 911</td></tr>
+        <tr><td class="ct-k ct-bold">Tipo Origen</td><td class="ct-v">Vehiculo particular</td></tr>
+      </table>
+
+      <!-- Texto legal -->
+      <div class="comp-legal">
+        <p><strong>Le agradecemos haberse contactado con nosotros. Su turno ha sido registrado con éxito.<br>
+        Presentarse a la hora indicada en el turno. Tolerancia: 5 minutos.</strong></p>
+
+        <p class="cl-sub"><strong>Recuerde que al momento de verificar deberá presentar:</strong></p>
+        <ul>
+          <li>Cédula verde, azul, marrón o rosa (según el vehículo).</li>
+          <li>Certificado de verificación anterior.</li>
+          <li>Documento de identidad del conductor o registro de conducir.</li>
+          <li>Cédula del GNC (de corresponder).</li>
+          <li>Inscripción en la AFIP (si necesita factura A o es un vehículo comercial).</li>
+          <li>Título de propiedad original o copia del mismo (la primera vez que verifica en esa planta).</li>
+        </ul>
+
+        <p>Personas con discapacidad motriz: presentar copia del certificado expedido por el Ministerio de Salud de la Provincia o de la Nación
+        vigente y documentación que acredite el parentesco, en caso de que el titular no posea una discapacidad. El beneficio es por única unidad.</p>
+
+        <p>Cualquier duda, consultar en <strong>www.vtv.gba.gob.ar</strong></p>
+      </div>
+
+      <!-- Pie turquesa -->
+      <div class="comp-pie">
+        <img src="logo_vtv.svg" alt="VTV - Provincia de Buenos Aires" class="comp-pie-logo">
+      </div>
+
+    </div>
+  </div><!-- /vista-comprobante -->
+
+  <script src="script.js"></script>
+</body>
+</html>
