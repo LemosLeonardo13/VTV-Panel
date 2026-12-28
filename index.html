@@ -26,11 +26,11 @@
 
     <!-- ---- Sidebar ---- -->
     <aside class="sidebar">
-      <div class="perfil">
+      <div class="perfil" onclick="cambiarPerfil()" title="Tocá para cambiar de perfil">
         <div class="perfil-ava">👤</div>
         <div class="perfil-txt">
-          <strong>lemos leonardo</strong>
-          <span>Mi Perfil</span>
+          <strong id="perfilNombre">Lemos Leonardo</strong>
+          <span>Mi Perfil ⇄</span>
         </div>
       </div>
 
@@ -59,7 +59,7 @@
           <!-- Saludo -->
           <section class="hero-card">
             <div class="hero-txt">
-              <h1>¡Hola, leonardo!</h1>
+              <h1>¡Hola, <span id="saludoNombre">leonardo</span>!</h1>
               <p>Gestioná tu VTV de forma rápida y segura.</p>
             </div>
             <div class="hero-btns">

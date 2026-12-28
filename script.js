@@ -1,11 +1,11 @@
 /* ===========================================================
    VTV - Panel (prueba técnica)
-   - Dos vehículos cargados.
-   - Se SELECCIONA uno haciendo clic en su tarjeta.
+   - DOS PERFILES de usuario (dos titulares distintos).
+   - Al tocar "Mi Perfil" se cambia de un perfil al otro.
+   - Cada perfil ve SOLO su(s) propio(s) vehículo(s).
    - El estado VTV, el próximo turno y el comprobante se
-     actualizan con los datos del vehículo seleccionado.
-   - El próximo turno / vencimiento = fecha de HOY + 6 meses
-     (cambia cada vez que se entra).
+     actualizan con el vehículo seleccionado del perfil activo.
+   - El próximo turno / vencimiento = fecha de HOY + 6 meses.
    =========================================================== */
 
 const MESES_CORTO = ["ENE.","FEB.","MAR.","ABR.","MAY.","JUN.",
@@ -14,37 +14,48 @@ const MESES_LARGO = ["enero","febrero","marzo","abril","mayo","junio",
                      "julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const DIAS_SEMANA = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 
-/* ===================== DATOS DE LOS VEHÍCULOS ===================== */
-const VEHICULOS = [
+/* ===================== PERFILES (usuarios / titulares) ===================== */
+const PERFILES = [
   {
-    patente:  "JXJ944",
-    marca:    "FIAT",
-    modelo:   "PALIO FIRE 1.4",
-    anio:     2011,
-    titular:  "Lemos Leonardo",
-    dni:      "31972870",
-    turno:    "21758717",
-    planta:   "BERNAL",
-    partido:  "QUILMES",
-    direccion:"DARDO ROCHA - 911",
-    hora:     "09:09"
+    nombre:  "Lemos Leonardo",
+    saludo:  "leonardo",
+    dni:     "31972870",
+    vehiculos: [
+      {
+        patente:  "JXJ944",
+        marca:    "FIAT",
+        modelo:   "PALIO FIRE 1.4",
+        anio:     2011,
+        turno:    "21758717",
+        planta:   "BERNAL",
+        partido:  "QUILMES",
+        direccion:"DARDO ROCHA - 911",
+        hora:     "09:09"
+      }
+    ]
   },
   {
-    patente:  "NAP244",
-    marca:    "PEUGEOT",
-    modelo:   "PARTNER CONFORT 1.6 HDI",
-    anio:     2013,
-    titular:  "Guille Hippe",
-    dni:      "32849592",
-    turno:    "21894302",
-    planta:   "BERNAL",
-    partido:  "QUILMES",
-    direccion:"DARDO ROCHA - 911",
-    hora:     "10:30"
+    nombre:  "Hippe Guillermo",
+    saludo:  "guillermo",
+    dni:     "32849592",
+    vehiculos: [
+      {
+        patente:  "NAP244",
+        marca:    "PEUGEOT",
+        modelo:   "PARTNER CONFORT 1.6 HDI",
+        anio:     2013,
+        turno:    "21894302",
+        planta:   "BERNAL",
+        partido:  "QUILMES",
+        direccion:"DARDO ROCHA - 911",
+        hora:     "10:30"
+      }
+    ]
   }
 ];
 
-let seleccionado = 0;   // índice del vehículo elegido (por defecto el primero)
+let perfilActivo   = 0;  // índice del perfil (usuario) elegido
+let vehSeleccionado = 0;  // índice del vehículo dentro del perfil activo
 
 /* ===================== UTILIDADES DE FECHA ===================== */
 function sumarMeses(fecha, meses){
@@ -67,18 +78,32 @@ function formatoLargo(fecha){
 /* fecha del turno = hoy + 6 meses (se recalcula en cada carga) */
 const FECHA_TURNO = sumarMeses(new Date(), 6);
 
+/* ===================== HELPERS ===================== */
+function set(id, texto){
+  const el = document.getElementById(id);
+  if (el) el.textContent = texto;
+}
+function perfil(){ return PERFILES[perfilActivo]; }
+function vehiculo(){ return perfil().vehiculos[vehSeleccionado]; }
+
+/* ===================== RENDER DEL PERFIL (cabecera) ===================== */
+function renderPerfil(){
+  set("perfilNombre", perfil().nombre);
+  set("saludoNombre", perfil().saludo);
+}
+
 /* ===================== RENDER DE LA LISTA DE VEHÍCULOS ===================== */
 function renderVehiculos(){
   const cont = document.getElementById("listaVehiculos");
   if (!cont) return;
 
-  cont.innerHTML = VEHICULOS.map((v, i) => `
-    <div class="veh-card ${i === seleccionado ? 'veh-sel' : ''}" onclick="seleccionarVehiculo(${i})">
+  cont.innerHTML = perfil().vehiculos.map((v, i) => `
+    <div class="veh-card ${i === vehSeleccionado ? 'veh-sel' : ''}" onclick="seleccionarVehiculo(${i})">
       <div class="veh-ava">🚙</div>
       <div class="veh-info">
         <strong>${v.patente}</strong>
         <span>${v.marca} ${v.modelo} | ${v.anio}</span>
-        <span class="veh-titular">Titular: ${v.titular} — DNI ${v.dni}</span>
+        <span class="veh-titular">Titular: ${perfil().nombre} — DNI ${perfil().dni}</span>
         <span class="veh-venc">Vencimiento: ${formatoCorto(FECHA_TURNO)}</span>
       </div>
       <span class="badge-verificado">✔ Verificado</span>
@@ -88,7 +113,8 @@ function renderVehiculos(){
 
 /* ===================== ACTUALIZAR PANEL CON EL SELECCIONADO ===================== */
 function actualizarPanel(){
-  const v = VEHICULOS[seleccionado];
+  const v = vehiculo();
+  const p = perfil();
   const vencTexto  = formatoCorto(FECHA_TURNO);
   const fechaLarga = formatoLargo(FECHA_TURNO);
 
@@ -109,8 +135,8 @@ function actualizarPanel(){
   set("compDominio", v.patente);
   set("compMarca", v.marca);
   set("compModelo", v.modelo);
-  set("compContacto", v.titular);
-  set("compDni", v.dni);
+  set("compContacto", p.nombre);
+  set("compDni", p.dni);
   set("compFecha", fechaLarga);
   set("compHora", v.hora);
   set("compPlanta", v.planta);
@@ -118,16 +144,25 @@ function actualizarPanel(){
   set("compDireccion", v.direccion);
 }
 
-function set(id, texto){
-  const el = document.getElementById(id);
-  if (el) el.textContent = texto;
+/* ===================== REDIBUJAR TODO ===================== */
+function render(){
+  renderPerfil();
+  renderVehiculos();
+  actualizarPanel();
 }
 
-/* ===================== SELECCIÓN ===================== */
+/* ===================== CAMBIO DE PERFIL ===================== */
+function cambiarPerfil(){
+  perfilActivo = (perfilActivo + 1) % PERFILES.length; // alterna entre los perfiles
+  vehSeleccionado = 0;                                 // vuelve al primer vehículo
+  render();
+}
+
+/* ===================== SELECCIÓN DE VEHÍCULO ===================== */
 function seleccionarVehiculo(indice){
-  seleccionado = indice;
-  renderVehiculos();   // vuelve a dibujar para resaltar el elegido
-  actualizarPanel();   // actualiza estado / turno / comprobante
+  vehSeleccionado = indice;
+  renderVehiculos();
+  actualizarPanel();
 }
 
 /* ===================== VISTAS (panel / comprobante) ===================== */
@@ -147,8 +182,7 @@ function volverPanel(){
 
 /* ===================== INICIO ===================== */
 document.addEventListener("DOMContentLoaded", function(){
-  renderVehiculos();
-  actualizarPanel();
+  render();
   if (window.location.hash === "#comprobante"){
     mostrarVista("vista-comprobante");
   }
