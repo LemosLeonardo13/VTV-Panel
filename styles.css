@@ -156,6 +156,7 @@ body{
 .veh-info{ flex:1; display:flex; flex-direction:column; gap:1px; }
 .veh-info strong{ font-size:16px; }
 .veh-info span{ font-size:13px; color:var(--gris-txt); }
+.veh-titular{ font-size:12px !important; color:var(--azul-txt) !important; font-weight:700; }
 .veh-venc{ font-size:12px; }
 
 /* BADGE VERIFICADO (verde) */

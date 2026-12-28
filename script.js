@@ -21,6 +21,8 @@ const VEHICULOS = [
     marca:    "FIAT",
     modelo:   "PALIO FIRE 1.4",
     anio:     2011,
+    titular:  "Lemos Leonardo",
+    dni:      "31972870",
     turno:    "21758717",
     planta:   "BERNAL",
     partido:  "QUILMES",
@@ -32,6 +34,8 @@ const VEHICULOS = [
     marca:    "PEUGEOT",
     modelo:   "PARTNER CONFORT 1.6 HDI",
     anio:     2013,
+    titular:  "Guille Hippe",
+    dni:      "32849592",
     turno:    "21894302",
     planta:   "BERNAL",
     partido:  "QUILMES",
@@ -74,6 +78,7 @@ function renderVehiculos(){
       <div class="veh-info">
         <strong>${v.patente}</strong>
         <span>${v.marca} ${v.modelo} | ${v.anio}</span>
+        <span class="veh-titular">Titular: ${v.titular} — DNI ${v.dni}</span>
         <span class="veh-venc">Vencimiento: ${formatoCorto(FECHA_TURNO)}</span>
       </div>
       <span class="badge-verificado">✔ Verificado</span>
@@ -104,6 +109,8 @@ function actualizarPanel(){
   set("compDominio", v.patente);
   set("compMarca", v.marca);
   set("compModelo", v.modelo);
+  set("compContacto", v.titular);
+  set("compDni", v.dni);
   set("compFecha", fechaLarga);
   set("compHora", v.hora);
   set("compPlanta", v.planta);
