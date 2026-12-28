@@ -144,7 +144,11 @@ body{
 .veh-card{
   background:#fff; border-radius:14px; padding:16px 20px;
   display:flex; align-items:center; gap:16px; box-shadow:0 3px 10px rgba(0,0,0,.1); margin-bottom:10px;
+  cursor:pointer; border:2px solid transparent; transition:border-color .15s, transform .15s;
 }
+.veh-card:hover{ transform:translateY(-2px); }
+/* Vehículo seleccionado */
+.veh-card.veh-sel{ border-color:var(--turquesa); box-shadow:0 4px 16px rgba(0,174,195,.35); }
 .veh-ava{
   width:44px; height:44px; border-radius:50%; background:#eaf6f8;
   display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;

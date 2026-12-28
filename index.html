@@ -85,7 +85,7 @@
               <div class="estado-info">
                 <span class="estado-ico">✔</span>
                 <div>
-                  <p class="estado-patente">Patente: <strong>JXJ944</strong></p>
+                  <p class="estado-patente">Patente: <strong id="estPatente">JXJ944</strong></p>
                   <p class="estado-leyenda">TU VTV SE ENCUENTRA<br><strong>VIGENTE</strong></p>
                   <p class="estado-venc">Vencimiento: <span id="vencimiento">--/--/----</span></p>
                 </div>
@@ -108,29 +108,21 @@
               </div>
               <div class="turno-detalle">
                 <p class="td-fecha"><strong id="turnoFechaLarga">sábado 24 de agosto, 2024</strong> &nbsp; 🕘 <span id="turnoHora">09:09 hs</span></p>
-                <p class="td-planta">📍 Planta BERNAL - QUILMES</p>
-                <p class="td-patente">🚗 JXJ944</p>
+                <p class="td-planta">📍 Planta <span id="turnoPlanta">BERNAL - QUILMES</span></p>
+                <p class="td-patente">🚗 <span id="turnoPatente">JXJ944</span></p>
               </div>
               <button class="btn-detalle" onclick="verComprobante()">Ver detalle</button>
             </div>
           </section>
 
-          <!-- Mis vehículos -->
+          <!-- Mis vehículos (se completa por JavaScript) -->
           <section class="veh-seccion">
             <div class="seccion-head">
               <h3>🚗 Mis Vehiculos</h3>
               <a class="ver-todos">Ver todos mis vehículos ›</a>
             </div>
 
-            <div class="veh-card">
-              <div class="veh-ava">🚙</div>
-              <div class="veh-info">
-                <strong>JXJ944</strong>
-                <span>FIAT PALIO FIRE 1.4 | 2011</span>
-                <span class="veh-venc">Vencimiento: <span id="vehVenc">-</span></span>
-              </div>
-              <span class="badge-verificado">✔ Verificado</span>
-            </div>
+            <div id="listaVehiculos"><!-- tarjetas generadas por JS --></div>
 
             <div class="veh-agregar">
               <span class="va-mas">＋</span>
@@ -202,7 +194,6 @@
         <img src="logo_vtv.svg" alt="VTV" class="comp-logo">
         <span class="comp-reservado">RESERVADO</span>
         <img src="qr_turno.svg" alt="Código QR del turno" class="comp-qr">
-        <a href="qr_turno.svg" style="display:none"></a>
       </div>
 
       <!-- Título -->
@@ -210,16 +201,16 @@
 
       <!-- Tabla de datos -->
       <table class="comp-tabla">
-        <tr><td class="ct-k">Turno</td><td class="ct-v">21758717</td></tr>
-        <tr><td class="ct-k">Dominio</td><td class="ct-v">JXJ944</td></tr>
-        <tr><td class="ct-k">Marca</td><td class="ct-v">FIAT</td></tr>
-        <tr><td class="ct-k">Modelo</td><td class="ct-v">PALIO FIRE 1.4</td></tr>
+        <tr><td class="ct-k">Turno</td><td class="ct-v" id="compTurno">21758717</td></tr>
+        <tr><td class="ct-k">Dominio</td><td class="ct-v" id="compDominio">JXJ944</td></tr>
+        <tr><td class="ct-k">Marca</td><td class="ct-v" id="compMarca">FIAT</td></tr>
+        <tr><td class="ct-k">Modelo</td><td class="ct-v" id="compModelo">PALIO FIRE 1.4</td></tr>
         <tr><td class="ct-k">Contacto</td><td class="ct-v">lemos leonardo</td></tr>
         <tr><td class="ct-k">Fecha</td><td class="ct-v"><span id="compFecha">--</span></td></tr>
-        <tr><td class="ct-k">Hora</td><td class="ct-v">09:09</td></tr>
-        <tr><td class="ct-k">Planta</td><td class="ct-v">BERNAL</td></tr>
-        <tr><td class="ct-k">Partido</td><td class="ct-v">QUILMES</td></tr>
-        <tr><td class="ct-k">Dirección</td><td class="ct-v">DARDO ROCHA - 911</td></tr>
+        <tr><td class="ct-k">Hora</td><td class="ct-v" id="compHora">09:09</td></tr>
+        <tr><td class="ct-k">Planta</td><td class="ct-v" id="compPlanta">BERNAL</td></tr>
+        <tr><td class="ct-k">Partido</td><td class="ct-v" id="compPartido">QUILMES</td></tr>
+        <tr><td class="ct-k">Dirección</td><td class="ct-v" id="compDireccion">DARDO ROCHA - 911</td></tr>
         <tr><td class="ct-k ct-bold">Tipo Origen</td><td class="ct-v">Vehiculo particular</td></tr>
       </table>
 

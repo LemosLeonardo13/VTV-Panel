@@ -1,7 +1,11 @@
 /* ===========================================================
    VTV - Panel (prueba técnica)
-   El próximo turno y el vencimiento se calculan como
-   la fecha de HOY + 6 meses, y cambian cada vez que se entra.
+   - Dos vehículos cargados.
+   - Se SELECCIONA uno haciendo clic en su tarjeta.
+   - El estado VTV, el próximo turno y el comprobante se
+     actualizan con los datos del vehículo seleccionado.
+   - El próximo turno / vencimiento = fecha de HOY + 6 meses
+     (cambia cada vez que se entra).
    =========================================================== */
 
 const MESES_CORTO = ["ENE.","FEB.","MAR.","ABR.","MAY.","JUN.",
@@ -10,7 +14,35 @@ const MESES_LARGO = ["enero","febrero","marzo","abril","mayo","junio",
                      "julio","agosto","septiembre","octubre","noviembre","diciembre"];
 const DIAS_SEMANA = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 
-/* Suma meses a una fecha, ajustando si el día no existe (ej: 31 -> fin de mes) */
+/* ===================== DATOS DE LOS VEHÍCULOS ===================== */
+const VEHICULOS = [
+  {
+    patente:  "JXJ944",
+    marca:    "FIAT",
+    modelo:   "PALIO FIRE 1.4",
+    anio:     2011,
+    turno:    "21758717",
+    planta:   "BERNAL",
+    partido:  "QUILMES",
+    direccion:"DARDO ROCHA - 911",
+    hora:     "09:09"
+  },
+  {
+    patente:  "NAP244",
+    marca:    "PEUGEOT",
+    modelo:   "PARTNER CONFORT 1.6 HDI",
+    anio:     2013,
+    turno:    "21894302",
+    planta:   "BERNAL",
+    partido:  "QUILMES",
+    direccion:"DARDO ROCHA - 911",
+    hora:     "10:30"
+  }
+];
+
+let seleccionado = 0;   // índice del vehículo elegido (por defecto el primero)
+
+/* ===================== UTILIDADES DE FECHA ===================== */
 function sumarMeses(fecha, meses){
   const d = new Date(fecha.getTime());
   const diaOriginal = d.getDate();
@@ -18,53 +50,77 @@ function sumarMeses(fecha, meses){
   if (d.getDate() < diaOriginal) d.setDate(0); // corrige meses más cortos
   return d;
 }
-
 function dosDigitos(n){ return String(n).padStart(2, "0"); }
-
-/* dd/mm/aaaa */
 function formatoCorto(fecha){
   return dosDigitos(fecha.getDate()) + "/" +
-         dosDigitos(fecha.getMonth() + 1) + "/" +
-         fecha.getFullYear();
+         dosDigitos(fecha.getMonth() + 1) + "/" + fecha.getFullYear();
 }
-
-/* "sábado 24 de agosto, 2024" */
 function formatoLargo(fecha){
-  return DIAS_SEMANA[fecha.getDay()] + " " +
-         fecha.getDate() + " de " +
-         MESES_LARGO[fecha.getMonth()] + ", " +
-         fecha.getFullYear();
+  return DIAS_SEMANA[fecha.getDay()] + " " + fecha.getDate() + " de " +
+         MESES_LARGO[fecha.getMonth()] + ", " + fecha.getFullYear();
 }
 
-/* Fecha larga en formato comprobante: "sábado 17 de abril, 2027" (misma que turno) */
-let FECHA_TURNO_TEXTO = "";
+/* fecha del turno = hoy + 6 meses (se recalcula en cada carga) */
+const FECHA_TURNO = sumarMeses(new Date(), 6);
 
-function iniciar(){
-  const hoy = new Date();
-  const turno = sumarMeses(hoy, 6);   // hoy + 6 meses
-  FECHA_TURNO_TEXTO = formatoLargo(turno);
+/* ===================== RENDER DE LA LISTA DE VEHÍCULOS ===================== */
+function renderVehiculos(){
+  const cont = document.getElementById("listaVehiculos");
+  if (!cont) return;
 
-  // --- Próximo turno ---
-  const elMes = document.getElementById("turnoMes");
-  const elDia = document.getElementById("turnoDia");
-  const elFechaLarga = document.getElementById("turnoFechaLarga");
-  const elHora = document.getElementById("turnoHora");
+  cont.innerHTML = VEHICULOS.map((v, i) => `
+    <div class="veh-card ${i === seleccionado ? 'veh-sel' : ''}" onclick="seleccionarVehiculo(${i})">
+      <div class="veh-ava">🚙</div>
+      <div class="veh-info">
+        <strong>${v.patente}</strong>
+        <span>${v.marca} ${v.modelo} | ${v.anio}</span>
+        <span class="veh-venc">Vencimiento: ${formatoCorto(FECHA_TURNO)}</span>
+      </div>
+      <span class="badge-verificado">✔ Verificado</span>
+    </div>
+  `).join("");
+}
 
-  if (elMes)        elMes.textContent = MESES_CORTO[turno.getMonth()];
-  if (elDia)        elDia.textContent = turno.getDate();
-  if (elFechaLarga) elFechaLarga.textContent = formatoLargo(turno);
-  if (elHora)       elHora.textContent = "09:09 hs";   // hora fija
+/* ===================== ACTUALIZAR PANEL CON EL SELECCIONADO ===================== */
+function actualizarPanel(){
+  const v = VEHICULOS[seleccionado];
+  const vencTexto  = formatoCorto(FECHA_TURNO);
+  const fechaLarga = formatoLargo(FECHA_TURNO);
 
-  // --- Vencimiento (mismo cálculo: hoy + 6 meses) ---
-  const venc = formatoCorto(turno);
-  const elVenc = document.getElementById("vencimiento");
-  const elVehVenc = document.getElementById("vehVenc");
-  if (elVenc)    elVenc.textContent = venc;
-  if (elVehVenc) elVehVenc.textContent = venc;
+  // Estado VTV
+  set("estPatente", v.patente);
+  set("vencimiento", vencTexto);
 
-  // --- Fecha dentro del comprobante (misma del turno) ---
-  const elCompFecha = document.getElementById("compFecha");
-  if (elCompFecha) elCompFecha.textContent = FECHA_TURNO_TEXTO;
+  // Próximo turno
+  set("turnoMes", MESES_CORTO[FECHA_TURNO.getMonth()]);
+  set("turnoDia", FECHA_TURNO.getDate());
+  set("turnoFechaLarga", fechaLarga);
+  set("turnoHora", v.hora + " hs");
+  set("turnoPlanta", v.planta + " - " + v.partido);
+  set("turnoPatente", v.patente);
+
+  // Comprobante
+  set("compTurno", v.turno);
+  set("compDominio", v.patente);
+  set("compMarca", v.marca);
+  set("compModelo", v.modelo);
+  set("compFecha", fechaLarga);
+  set("compHora", v.hora);
+  set("compPlanta", v.planta);
+  set("compPartido", v.partido);
+  set("compDireccion", v.direccion);
+}
+
+function set(id, texto){
+  const el = document.getElementById(id);
+  if (el) el.textContent = texto;
+}
+
+/* ===================== SELECCIÓN ===================== */
+function seleccionarVehiculo(indice){
+  seleccionado = indice;
+  renderVehiculos();   // vuelve a dibujar para resaltar el elegido
+  actualizarPanel();   // actualiza estado / turno / comprobante
 }
 
 /* ===================== VISTAS (panel / comprobante) ===================== */
@@ -82,9 +138,10 @@ function volverPanel(){
   if (history.replaceState) history.replaceState(null, "", "#");
 }
 
+/* ===================== INICIO ===================== */
 document.addEventListener("DOMContentLoaded", function(){
-  iniciar();
-  // Si la URL trae #comprobante (por ejemplo al escanear el QR), abrir el comprobante.
+  renderVehiculos();
+  actualizarPanel();
   if (window.location.hash === "#comprobante"){
     mostrarVista("vista-comprobante");
   }
